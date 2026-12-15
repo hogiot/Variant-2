@@ -13,6 +13,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json());
+app.use('/images', express.static(path.join(__dirname, 'public', 'images')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get('/spaces', (req, res) => {
   const { type, minSeats } = req.query;

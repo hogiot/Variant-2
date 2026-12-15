@@ -25,6 +25,9 @@ const server = http.createServer((request, response) => {
   if (request.method === 'GET' && pathname === '/') {
     return sendFile(response, 'index.html', 'text/html; charset=utf-8');
   }
+  if (request.method === 'GET' && /^\/images\/room-[1-6]\.jpg$/.test(pathname)) {
+    return sendFile(response, pathname.slice(1), 'image/jpeg');
+  }
   return sendJson(response, 404, { message: 'Маршрут не найден' });
 });
 const port = process.env.PORT;
