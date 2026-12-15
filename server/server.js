@@ -5,7 +5,6 @@ const spaces = require('./spaces');
 const { validateBooking, calculatePrice, isTimeAvailable } = require('./rules');
 const app = express();
 const { loadBookings, saveBookings } = require('./storage');
-// Слушатель finish регистрируется до парсера JSON, чтобы логировать и ошибки.
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
@@ -15,7 +14,6 @@ app.use((req, res, next) => {
 });
 app.use(express.json());
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 app.get('/spaces', (req, res) => {
   const { type, minSeats } = req.query;
   let result = spaces;
@@ -37,7 +35,6 @@ app.post('/bookings', (req, res) => {
   const id = bookings.reduce((max, item) => Math.max(max, item.id), 0) + 1;
   const booking = {
     ...req.body,
-    needsProjector: req.body.needsProjector ?? false,
     id,
     spaceName: space.name,
     totalPrice: calculatePrice(space, req.body)
@@ -71,5 +68,4 @@ app.use((error, req, res, next) => {
   console.error(error);
   return res.status(500).json({ message: 'Ошибка сервера' });
 });
-if (require.main === module) app.listen(process.env.PORT, () => console.log(`Express: http://localhost:${process.env.PORT}`));
-module.exports = app;
+app.listen(process.env.PORT, () => console.log(`Express: http://localhost:${process.env.PORT}`));

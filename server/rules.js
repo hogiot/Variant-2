@@ -15,11 +15,10 @@ function validateBooking(data) {
     return 'В помещении не хватит мест';
   }
   if (needsProjector === true && space.type !== 'meeting') return 'Проектор есть только в переговорных';
-  // Дополнительная проверка: некорректная дата не должна попасть в файл.
+  // Проверка даты для расчёта стоимости и сохранения брони.
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Укажите корректную дату';
   const parsedDate = new Date(date);
   if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return 'Укажите корректную дату';
-  if (needsProjector !== undefined && typeof needsProjector !== 'boolean') return 'needsProjector должен быть true или false';
   return null;
 }
 function calculatePrice(space, booking) {
@@ -40,4 +39,4 @@ function overlaps(booking, existing) {
 function isTimeAvailable(booking, bookings) {
   return !bookings.some(existing => overlaps(booking, existing));
 }
-module.exports = { validateBooking, calculatePrice, overlaps, isTimeAvailable };
+module.exports = { validateBooking, calculatePrice, isTimeAvailable };

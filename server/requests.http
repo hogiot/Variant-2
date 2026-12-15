@@ -65,18 +65,3 @@ X-Admin-Key: {{adminKey}}
 ### 10в. Повторное удаление: 404
 DELETE {{baseUrl}}/bookings/1
 X-Admin-Key: {{adminKey}}
-
-### Дополнительно: сохранённые брони (id 2 и 3)
-GET {{baseUrl}}/bookings
-
-### Дополнительно: все помещения
-GET {{baseUrl}}/spaces
-
-### Дополнительно: одно помещение
-GET {{baseUrl}}/spaces/4
-
-### Дополнительно: помещения нет
-GET {{baseUrl}}/spaces/999
-
-### Дополнительно: главная страница
-GET {{baseUrl}}/

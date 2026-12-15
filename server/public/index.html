@@ -4,130 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Точка сборки — коворкинг</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9e5d6; color: #303b37; font-family: Georgia, serif; line-height: 1.45; }
+    header { background: #315d58; color: #faf6e9; padding: 2rem 5%; }
+    h1 { margin: 0; }
+    main { width: 90%; max-width: 1100px; margin: 1.5rem auto; }
+    section { background: #faf6e9; border: 1px solid #a48b6a; padding: 1rem; margin-bottom: 1rem; }
+    h2 { margin-top: 0; }
+    .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem; border: 1px solid #a48b6a; text-align: left; }
+    th { background: #d3d9cd; }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <h1>ТОЧКА СБОРКИ</h1>
-    <nav aria-label="Главное меню">
-      <ul class="menu"><li><a href="#spaces">Пространства</a></li><li><a href="#rates">Тарифы</a></li><li><a href="#steps">Как забронировать</a></li><li><a href="#booking">Бронирование</a></li><li><a href="#api">API</a></li></ul>
-    </nav>
+  <header>
+    <h1>Точка сборки</h1>
+    <p>Коворкинг для работы, встреч и команд. Бронирование помещений на выбранную дату и время.</p>
   </header>
-  <main class="page layout">
-    <section class="hero">
-      <p class="eyebrow">КОВОРКИНГ / РАБОЧАЯ СТАНЦИЯ</p>
-      <h2>Место для ваших идей.</h2>
-      <p>Работайте, встречайтесь и собирайте команду в одном пространстве.</p>
-      <a class="hero-link" href="#booking">Забронировать место</a>
-    </section>
-    <section class="content" aria-label="Информация о коворкинге">
-      <section id="spaces">
-        <h2>Пространства</h2>
-        <p>Фотографии интерьеров приведены для примера.</p>
-        <section class="cards" aria-label="Каталог помещений">
-          <article class="card">
-            <img src="https://images.pexels.com/photos/6794928/pexels-photo-6794928.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Open Space, место A">
-            <header class="card-heading"><h3>Open Space, место A</h3><strong class="price">250 ₽/ч</strong></header>
-            
-            <p>рабочее место • мест: 1</p>
-            <ul><li>Wi-Fi</li><li>Розетка</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-          <article class="card">
-            <img src="https://images.pexels.com/photos/6234621/pexels-photo-6234621.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Open Space, место B">
-            <header class="card-heading"><h3>Open Space, место B</h3><strong class="price">250 ₽/ч</strong></header>
-            
-            <p>рабочее место • мест: 1</p>
-            <ul><li>Wi-Fi</li><li>Лампа</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-          <article class="card">
-            <img src="https://images.pexels.com/photos/16859955/pexels-photo-16859955.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Переговорная «Макси»">
-            <header class="card-heading"><h3>Переговорная «Макси»</h3><strong class="price">1200 ₽/ч</strong></header>
-            
-            <p>переговорная • мест: 10</p>
-            <ul><li>Wi-Fi</li><li>Доска</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-          <article class="card featured">
-            <img src="https://images.pexels.com/photos/6180740/pexels-photo-6180740.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Переговорная «Мини»">
-            <header class="card-heading"><h3>Переговорная «Мини»</h3><strong class="price">600 ₽/ч</strong></header>
-            <p class="tag">Выбор недели</p>
-            <p>переговорная • мест: 4</p>
-            <ul><li>Wi-Fi</li><li>Доска</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-          <article class="card">
-            <img src="https://images.pexels.com/photos/17739893/pexels-photo-17739893.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Переговорная «Стандарт»">
-            <header class="card-heading"><h3>Переговорная «Стандарт»</h3><strong class="price">900 ₽/ч</strong></header>
-            
-            <p>переговорная • мест: 6</p>
-            <ul><li>Wi-Fi</li><li>Доска</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-          <article class="card">
-            <img src="https://images.pexels.com/photos/26966416/pexels-photo-26966416.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Интерьер: Кабинет для команды">
-            <header class="card-heading"><h3>Кабинет для команды</h3><strong class="price">1500 ₽/ч</strong></header>
-            
-            <p>кабинет • мест: 8</p>
-            <ul><li>Wi-Fi</li><li>Розетки</li></ul>
-            <p class="status">Доступность зависит от даты и времени</p>
-          </article>
-        </section>
-      </section>
-      <section class="panel" id="rates">
-        <h2>Тарифы</h2>
+  <main>
+    <section>
+      <h2>Тарифы</h2>
         <ul>
           <li>Бронь от 1 до 12 часов, только целые часы.</li>
           <li>1–2 часа — без скидки; 3–5 часов — 10%; от 6 часов — 20%.</li>
           <li>В субботу и воскресенье +25% после скидки.</li>
           <li>Проектор +300 ₽, только в переговорных.</li>
           <li>Выберите конкретное помещение. Бронь возможна с 09:00 до 21:00; время не должно пересекаться с другими бронями.</li>
-          
         </ul>
-      </section>
-      <section class="panel" id="steps">
-        <h2>Как забронировать</h2>
-        <ol>
-          <li>Выберите помещение.</li>
-          <li>Укажите дату, время начала, продолжительность и количество людей.</li>
-          <li>Введите имя или название компании, при необходимости выберите проектор.</li>
-          <li>Отправьте заявку и получите номер брони и итоговую стоимость.</li>
-        </ol>
-      </section>
-      <section class="panel" id="booking">
-        <h2>Бронирование</h2>
-        <form id="bookingForm">
-          <label for="customerName">Имя или название компании</label>
-          <input id="customerName" name="customerName" required minlength="2">
-          <label for="spaceId">Помещение</label>
-          <select id="spaceId" name="spaceId" required>
-            <option value="1">Open Space, место A</option>
-            <option value="2">Open Space, место B</option>
-            <option value="3">Переговорная «Макси»</option>
-            <option value="4">Переговорная «Мини»</option>
-            <option value="5">Переговорная «Стандарт»</option>
-            <option value="6">Кабинет для команды</option>
-          </select>
-          <label for="date">Дата</label>
-          <input id="date" name="date" type="date" required>
-          <label for="startHour">Час начала (9–20)</label>
-          <input id="startHour" name="startHour" type="number" min="9" max="20" step="1" value="9" required>
-          <label for="hourCount">Количество часов</label>
-          <input id="hourCount" name="hourCount" type="number" min="1" max="12" step="1" value="1" required>
-          <label for="peopleCount">Количество человек</label>
-          <input id="peopleCount" name="peopleCount" type="number" min="1" step="1" value="1" required>
-          <label class="check" for="needsProjector"><input id="needsProjector" name="needsProjector" type="checkbox"> Нужен проектор</label>
-          <section class="actions" aria-label="Действия формы">
-            <button type="submit">Забронировать</button>
-            <button class="secondary" type="reset">Очистить форму</button>
-          </section>
-          <p id="bookingResult" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-      <section class="panel" id="api">
-        <h2>Маршруты API</h2>
+    </section>
+    <section>
+      <h2>Маршруты API</h2>
         <section class="table-scroll"><table>
           <thead><tr><th>Метод и адрес</th><th>Описание</th><th>Успех</th></tr></thead>
           <tbody>
@@ -151,19 +59,7 @@
             <tr><td>6</td><td>Кабинет для команды</td><td>office</td><td>8</td><td>1500</td></tr>
           </tbody>
         </table></section>
-      </section>
     </section>
-    <aside class="panel sidebar">
-      <p class="eyebrow">ОБЪЯВЛЕНИЕ / 01</p>
-      <h2>Акция недели</h2>
-      <p>Знакомьтесь: переговорная «Мини» — уютное место для небольшой команды.</p>
-      <p><strong>600 ₽/час</strong></p>
-      <a href="rules.html">Полные правила коворкинга</a>
-    </aside>
   </main>
-  <footer class="site-footer">
-    <p>ул. Мастерская, 12 • +7 (000) 000-00-00 • 09:00–21:00</p>
-    <p>© 2026 «Точка сборки» — учебный проект.</p>
-  </footer>
 </body>
 </html>
