@@ -1,10 +1,10 @@
 # Точка сборки — сервер бронирования коворкинга
 
-Вариант 2 (повышенный). Основа сайта — приложенный HTML/CSS/JS-проект: сохранены оформление, каталог и локальные SVG, форма адаптирована к серверному API.
+Вариант 2 (повышенный). Основа сайта — приложенный HTML/CSS/JS-проект: сохранены оформление, каталог и фотографии помещений, форма адаптирована к серверному API.
 
 ## Запуск
 
-Требуется Node.js 18+ и npm. Откройте корневую папку проекта в GitHub Desktop через File → Add local repository, а терминал — в папке `server`.
+Требуется Node.js 18+ и npm. Откройте корневую папку проекта в редакторе и запустите команды из терминала.
 
 ```powershell
 cd server
@@ -75,8 +75,19 @@ npm start
 
 После перезапуска Express `GET /bookings` должен вернуть сохранённые брони 2 и 3. Короткую версию можно проверить запросами `GET /`, `GET /spaces`, `POST /spaces` (405) и `GET /unknown` (404).
 
-Автоматические тесты: `npm test`. Для отправки проекта на GitHub откройте существующий локальный репозиторий в GitHub Desktop и выберите Publish repository (при необходимости оставьте его приватным). История по шагам сохранена в `.git`.
+Автоматические тесты: `npm test`. История изменений доступна во вкладке коммитов репозитория GitHub.
 
 ### Фактическая проверка при подготовке архива
 
 На Node.js 22 выполнены `node --check` для всех JS-файлов и `node --test test/core.test.js`: 8 из 8 тестовых групп прошли. Проверены реальные HTTP-запросы к короткой версии, валидация, расчёт цены, пересечения и запись в файл. Установка npm-зависимостей в среде подготовки не удалась из-за недоступности registry.npmjs.org (EAI_AGAIN); интеграционный тест Express подготовлен, но не выполнен. После `npm install` запустите `npm test`, чтобы проверить Express. `package-lock.json` будет создан npm при установке.
+
+## Фотографии помещений
+
+Фотографии используются как иллюстрации для учебного проекта. Они загружаются с Pexels, поэтому для их отображения требуется интернет. [Лицензия Pexels](https://www.pexels.com/license/).
+
+- Open Space A: [Pexels 6794928](https://www.pexels.com/photo/modern-workspace-with-desks-and-chairs-6794928/).
+- Open Space B: [Pexels 6234621](https://www.pexels.com/photo/desks-inside-an-office-6234621/).
+- Макси: [Pexels 16859955](https://www.pexels.com/photo/empty-conference-room-with-chairs-and-table-16859955/).
+- Мини: [Pexels 6180740](https://www.pexels.com/photo/light-room-with-table-and-chairs-near-whiteboard-6180740/).
+- Стандарт: [Pexels 17739893](https://www.pexels.com/photo/conference-room-with-chairs-and-table-17739893/).
+- Кабинет: [Pexels 26966416](https://www.pexels.com/photo/coworking-office-space-with-pc-room-26966416/).
