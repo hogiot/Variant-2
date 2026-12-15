@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:3000
+@adminKey = local-demo-key
+
+### 1. Успех: 201, 1500 руб., id 1
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Альфа","spaceId":4,"date":"2026-12-15","startHour":10,"hourCount":2,"peopleCount":3,"needsProjector":true}
+
+### 2. Пересечение: 409
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Бета","spaceId":4,"date":"2026-12-15","startHour":11,"hourCount":2,"peopleCount":2,"needsProjector":false}
+
+### 3. Соседняя бронь: 201, 1620 руб., id 2
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Гамма","spaceId":4,"date":"2026-12-15","startHour":12,"hourCount":3,"peopleCount":2,"needsProjector":false}
+
+### 4. Суббота и скидка 20%: 201, 7500 руб., id 3
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Дельта","spaceId":3,"date":"2026-12-19","startHour":9,"hourCount":6,"peopleCount":8,"needsProjector":true}
+
+### 5. Проектор вне переговорной: 400
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Мария","spaceId":1,"date":"2026-12-15","startHour":9,"hourCount":1,"peopleCount":1,"needsProjector":true}
+
+### 6. Недостаточно мест: 400
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Омега","spaceId":6,"date":"2026-12-15","startHour":9,"hourCount":2,"peopleCount":9,"needsProjector":false}
+
+### 7. За пределами рабочего дня: 400
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Иван","spaceId":2,"date":"2026-12-15","startHour":20,"hourCount":3,"peopleCount":1,"needsProjector":false}
+
+### 8. Синтаксическая ошибка JSON: 400
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{"customerName":"Команда Альфа"
+
+### 9а. Фильтры: id 3 и 5
+GET {{baseUrl}}/spaces?type=meeting&minSeats=5
+
+### 9б. Неизвестный адрес: 404
+GET {{baseUrl}}/unknown
+
+### 10а. Нет ключа: 403
+DELETE {{baseUrl}}/bookings/1
+
+### 10б. Верный ключ: 200
+DELETE {{baseUrl}}/bookings/1
+X-Admin-Key: {{adminKey}}
+
+### 10в. Повторное удаление: 404
+DELETE {{baseUrl}}/bookings/1
+X-Admin-Key: {{adminKey}}
+
+### Дополнительно: сохранённые брони (id 2 и 3)
+GET {{baseUrl}}/bookings
+
+### Дополнительно: все помещения
+GET {{baseUrl}}/spaces
+
+### Дополнительно: одно помещение
+GET {{baseUrl}}/spaces/4
+
+### Дополнительно: помещения нет
+GET {{baseUrl}}/spaces/999
+
+### Дополнительно: главная страница
+GET {{baseUrl}}/

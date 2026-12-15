@@ -1,0 +1,21 @@
+{
+  "name": "tochka-sborki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сервер бронирования коворкинга «Точка сборки»",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --ignore data/ server.js",
+    "start:http": "node -r dotenv/config server-http.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": { "node": ">=18" }
+}
